@@ -1,0 +1,241 @@
+/* styles.css — the frame around the painted canvas: title bar, dialogue box,
+   inventory strip, ending and help cards. Warm paper on deep dusk ink. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #14101c;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f7efdd;
+}
+
+#game-shell {
+  position: relative;
+  width: min(1280px, 100vw);
+  aspect-ratio: 1280 / 720;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #1c2450;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#title-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 16px;
+  background: linear-gradient(rgba(20, 16, 28, 0.72), rgba(20, 16, 28, 0));
+  pointer-events: none;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.5px;
+  color: #ffe9a8;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.title-block p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-style: italic;
+  color: #f7efdd;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
+
+.title-buttons {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+button {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 14px;
+  color: #241f2e;
+  background: #f7efdd;
+  border: 2px solid #c9a24a;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+button:hover { background: #ffe9a8; }
+
+#dialogue-box {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 96px;
+  width: min(860px, 92%);
+  background: rgba(247, 239, 221, 0.97);
+  color: #241f2e;
+  border: 3px solid #c9a24a;
+  border-radius: 12px;
+  padding: 12px 18px 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+  display: none;
+}
+
+#dialogue-box.visible { display: block; }
+
+#dialogue-speaker {
+  font-weight: bold;
+  font-size: 15px;
+  color: #b8452f;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+#dialogue-text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+#dialogue-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  font-style: italic;
+  color: #6a5a4a;
+  text-align: right;
+}
+
+#inventory-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  background: linear-gradient(rgba(20, 16, 28, 0), rgba(20, 16, 28, 0.88) 30%);
+  min-height: 76px;
+}
+
+#inventory-label {
+  font-size: 14px;
+  font-style: italic;
+  color: #f7efdd;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  max-width: 300px;
+}
+
+#inventory-slots {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.inventory-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 92px;
+  padding: 6px 4px 4px;
+  background: rgba(247, 239, 221, 0.95);
+  border: 2px solid #8a7a5a;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.inventory-slot:hover { border-color: #c9a24a; }
+
+.inventory-slot.selected {
+  border-color: #ffd97a;
+  background: #ffe9a8;
+  box-shadow: 0 0 0 3px rgba(255, 217, 122, 0.55);
+  transform: translateY(-4px);
+}
+
+.inventory-name {
+  font-size: 12px;
+  font-weight: bold;
+  color: #241f2e;
+}
+
+.inventory-key {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  font-size: 11px;
+  color: #8a7a5a;
+}
+
+#ending-overlay, #help-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 16, 28, 0.55);
+  z-index: 10;
+}
+
+#ending-overlay.visible, #help-overlay.visible { display: flex; }
+
+.ending-card, .help-card {
+  width: min(620px, 88%);
+  background: #f7efdd;
+  color: #241f2e;
+  border: 3px solid #c9a24a;
+  border-radius: 16px;
+  padding: 28px 32px;
+  text-align: center;
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.6);
+}
+
+.ending-kicker {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8a6a2a;
+}
+
+.ending-card h2, .help-card h2 {
+  margin: 0 0 12px;
+  font-size: 34px;
+  color: #b8452f;
+}
+
+.ending-story {
+  font-size: 18px;
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+
+#ending-stats {
+  font-size: 14px;
+  font-style: italic;
+  color: #6a5a4a;
+  margin: 0 0 18px;
+}
+
+.help-card { text-align: left; }
+.help-card ul { font-size: 16px; line-height: 1.7; padding-left: 22px; }
+.help-card p { font-size: 16px; line-height: 1.5; }
+
+#selftest {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  white-space: pre;
+}

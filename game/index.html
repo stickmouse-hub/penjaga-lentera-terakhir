@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penjaga Lentera Terakhir — Point and Click</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="game-shell">
+  <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+  <header id="title-bar">
+    <div class="title-block">
+      <h1 id="game-title">Penjaga Lentera Terakhir</h1>
+      <p id="objective">Tujuan: siapkan minyak dan api, lalu nyalakan lentera.</p>
+    </div>
+    <div class="title-buttons">
+      <button id="mute-button" type="button">Suara: Hidup</button>
+      <button id="help-button" type="button">Bantuan</button>
+      <button id="restart-button" type="button">Mulai Ulang</button>
+    </div>
+  </header>
+
+  <div id="dialogue-box" role="dialog" aria-live="polite">
+    <div id="dialogue-speaker">Arka</div>
+    <p id="dialogue-text"></p>
+    <div id="dialogue-hint">Klik / Enter untuk lanjut</div>
+  </div>
+
+  <footer id="inventory-strip">
+    <div id="inventory-label">Tas kosong — klik benda di dunia untuk mengambilnya.</div>
+    <div id="inventory-slots"></div>
+  </footer>
+
+  <div id="ending-overlay" role="dialog" aria-live="polite">
+    <div class="ending-card">
+      <p class="ending-kicker">Pulau Karang · fajar setelah badai</p>
+      <h2>Lentera Menyala</h2>
+      <p class="ending-story">Cahaya lentera menembus badai. Di kejauhan, lampu-lampu kapal
+      menjawab satu per satu — mereka pulang. Mochi mendengkur di dekat lampu
+      yang hangat, dan Pak Darto tertawa untuk pertama kalinya malam itu.</p>
+      <p id="ending-stats"></p>
+      <button id="ending-restart" type="button">Main Lagi</button>
+    </div>
+  </div>
+
+  <div id="help-overlay" role="dialog">
+    <div class="help-card">
+      <h2>Cara Bermain</h2>
+      <ul>
+        <li><b>Klik tanah</b> — Arka berjalan ke sana.</li>
+        <li><b>Klik benda / orang</b> — Arka menghampiri lalu memakai, mengambil, atau mengajak bicara.</li>
+        <li><b>Klik benda di tas</b> — lalu klik tempat tujuannya untuk memakai benda itu.</li>
+        <li><b>1–3</b> memilih benda di tas · <b>Esc</b> meletakkan benda · <b>H</b> menampilkan semua nama tempat · <b>M</b> suara hidup/mati.</li>
+      </ul>
+      <p>Tujuanmu: nyalakan lentera mercusuar sebelum badai tiba. Pak Darto dan Mochi bisa membantu — dengarkan mereka.</p>
+      <button id="help-close" type="button">Tutup</button>
+    </div>
+  </div>
+
+  <div id="selftest" aria-hidden="true"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
